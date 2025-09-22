@@ -9,19 +9,18 @@ services:
       - "11434:11434"
     environment:
       - TZ=Asia/Tokyo
-    gpus: all                    # CPUのみならこの行を削除
+    gpus: all
     volumes:
-      - ollama:/root/.ollama     # モデルの永続化
+      - ollama:/root/.ollama
 
   open-webui:
-    image: ghcr.io/open-webui/open-webui:main   # 公式はGHCR
-    # GPU版WebUIを使いたい場合: ghcr.io/open-webui/open-webui:cuda
+    image: ghcr.io/open-webui/open-webui:main
     container_name: open-webui
     restart: unless-stopped
     depends_on:
       - ollama
     ports:
-      - "3000:8080"              # http://localhost:3000
+      - "3000:8080"
     environment:
       - TZ=Asia/Tokyo
       - OLLAMA_BASE_URL=http://ollama:11434
@@ -31,4 +30,3 @@ services:
 volumes:
   ollama:
   openwebui:
-
